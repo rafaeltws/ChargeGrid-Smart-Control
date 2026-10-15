@@ -1,0 +1,21 @@
+veiculo_id,nome,hora_conexao,hora_saida_prevista,soc_inicial,soc_final,energia_entregue_kwh,custo_sessao_rs,carga_completa
+EV02,Sedã elétrico #2,8.06,10.33,0.35,0.76,24.75,8.66,False
+EV07,Hatch elétrico #7,8.09,10.39,0.27,0.82,24.75,8.66,False
+EV14,Van de frota #14,9.02,10.84,0.17,0.38,19.25,6.74,False
+EV19,SUV elétrico #19,9.08,13.31,0.36,0.87,41.75,14.61,False
+EV13,SUV elétrico #13,9.49,12.88,0.45,0.79,27.50,9.63,False
+EV20,Hatch elétrico #20,9.86,14.44,0.48,1.00,23.40,8.19,True
+EV04,Sedã elétrico #4,11.12,14.1,0.26,0.69,26.00,9.10,False
+EV17,Hatch elétrico #17,12.38,14.91,0.21,0.70,22.00,7.70,False
+EV08,SUV elétrico #8,12.66,15.75,0.48,0.82,28.25,9.89,False
+EV15,SUV elétrico #15,12.96,14.68,0.30,0.43,10.75,3.76,False
+EV03,SUV elétrico #3,14.91,17.88,0.33,0.73,33.00,14.85,False
+EV18,Hatch elétrico #18,15.33,18.61,0.19,0.98,35.75,22.83,False
+EV11,Hatch elétrico #11,15.43,17.73,0.16,0.69,23.75,10.51,False
+EV16,Hatch elétrico #16,16.03,17.57,0.44,0.67,10.50,5.07,False
+EV06,Van de frota #6,18.32,20.85,0.40,0.71,27.50,33.00,False
+EV05,Hatch elétrico #5,18.39,22.86,0.39,1.00,27.45,32.94,True
+EV12,Hatch elétrico #12,18.85,22.1,0.50,1.00,22.50,27.00,True
+EV01,Sedã elétrico #1,18.98,20.97,0.19,0.42,14.00,16.80,False
+EV10,SUV elétrico #10,19.08,23.82,0.43,0.83,33.00,30.94,False
+EV09,Hatch elétrico #9,20.81,23.9,0.18,0.91,33.00,30.94,False

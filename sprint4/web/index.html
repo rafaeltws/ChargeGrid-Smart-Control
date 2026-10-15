@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChargeGrid Smart Control - Sprint 4</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--tx:#16302b;--mut:#5d7570;--sol:#f5a623;--bat:#2e9e6b;--red:#4a6fa5;--lim:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#0f3d33;color:#fff;padding:16px 24px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.8}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 1px 3px #0001}
+.kpi b{display:block;font-size:24px}.kpi span{font-size:12px;color:var(--mut)}.kpi small{color:var(--bat);font-weight:600}
+h2{font-size:15px;margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:800px){.row{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid #e5ece9}th:first-child,td:first-child{text-align:left}td.best{font-weight:700;color:var(--bat)}
+#chat{height:230px;overflow:auto;font-size:13px;display:flex;flex-direction:column;gap:6px}.m{padding:7px 10px;border-radius:8px;max-width:90%}.u{background:#dff1e8;align-self:flex-end}.a{background:#eef2f1}
+form{display:flex;gap:6px;margin-top:8px}input{flex:1;padding:8px;border:1px solid #c9d6d2;border-radius:6px}button{background:#0f3d33;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}
+.sug button{background:#e5ece9;color:var(--tx);font-size:12px;margin:4px 4px 0 0;padding:4px 8px}
+</style></head><body>
+<header><h1>ChargeGrid Smart Control</h1><p>Solar + bateria + EMS de recarga de EVs | Sprint 4 | dados simulados (formato GoodWe)</p></header>
+<main>
+<div class="kpis" id="kpis"></div>
+<div class="row">
+ <div class="card"><h2>Potência por origem ao longo do dia (cenário EMS + bateria)</h2><svg id="c1" viewBox="0 0 700 260"></svg>
+  <div class="lg"><span><i style="background:var(--red)"></i>Rede</span><span><i style="background:var(--sol)"></i>Solar</span><span><i style="background:var(--bat)"></i>Bateria</span><span><i style="background:var(--lim)"></i>Limite contratado (vale só para a rede, base da barra)</span></div></div>
+ <div class="card"><h2>Estado da bateria (SoC %)</h2><svg id="c2" viewBox="0 0 340 260"></svg></div>
+</div>
+<div class="row">
+ <div class="card"><h2>Comparativo de cenários (mesma frota, 1 dia)</h2><table id="tb"></table></div>
+ <div class="card"><h2>Assistente virtual</h2><div id="chat"></div>
+  <form id="f"><input id="q" placeholder="Pergunte: quanto economizei?" autocomplete="off"><button>Enviar</button></form>
+  <div class="sug"><button>como esta as 19h?</button><button>melhor horario para carregar?</button><button>quanto economizei?</button><button>e o CO2?</button></div></div>
+</div>
+</main>
+<script src="dados.js"></script>
+<script>
+const D=window.DADOS,S=D.series.EMS_BESS,C=D.cenarios.EMS_BESS,A=D.cenarios.SEM_EMS,G=D.ganhos_C_vs_A,L=D.params.limite_rede_kw;
+const f1=(x,d=1)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+document.getElementById('kpis').innerHTML=[
+ [f1(C.fracao_renovavel_pct)+'%','Energia renovável nos EVs','vs '+f1(A.fracao_renovavel_pct)+'% sem bateria/EMS'],
+ [f1(C.pico_rede_kw)+' kW','Pico na rede','vs '+f1(A.pico_rede_kw)+' kW sem EMS'],
+ ['R$ '+f1(C.custo_rede_rs,0),'Custo de energia da rede','-'+f1(G.economia_pct)+'% (R$ '+f1(G.economia_rede_rs,0)+')'],
+ [f1(C.co2_evitado_kg)+' kg','CO₂ evitado no dia','+'+f1(G.co2_evitado_extra_kg)+' kg vs sem EMS'],
+ [A.passos_acima_contrato+' → '+C.passos_acima_contrato,'Intervalos acima do contrato','ultrapassagens eliminadas']
+].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span><br><small>${k[2]}</small></div>`).join('');
+// Gráfico 1: barras empilhadas solar/bateria/rede
+(function(){const W=700,H=260,m={l:36,r:8,t:8,b:24},mx=Math.max(...S.map(p=>p.ev),L)*1.1,bw=(W-m.l-m.r)/S.length;
+ const y=v=>H-m.b-(v/mx)*(H-m.t-m.b);let g='';
+ for(let t=0;t<=mx;t+=20)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="#e5ece9"/><text x="${m.l-4}" y="${y(t)+4}" font-size="10" text-anchor="end" fill="#5d7570">${t}</text>`;
+ S.forEach((p,i)=>{let b=0;[['de_rede','#4a6fa5'],['de_solar','#f5a623'],['de_bateria','#2e9e6b']].forEach(([k,c])=>{const v=p[k];if(v>0){g+=`<rect x="${m.l+i*bw}" y="${y(b+v)}" width="${bw-.5}" height="${y(b)-y(b+v)}" fill="${c}"/>`;b+=v}})});
+ for(let h=0;h<=24;h+=3)g+=`<text x="${m.l+h*4*bw}" y="${H-8}" font-size="10" fill="#5d7570" text-anchor="middle">${h}h</text>`;
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(L)}" y2="${y(L)}" stroke="#d64545" stroke-dasharray="5 3"/>`;
+ document.getElementById('c1').innerHTML=g})();
+// Gráfico 2: SoC
+(function(){const W=340,H=260,m={l:30,r:8,t:8,b:24},n=S.length,x=i=>m.l+i/(n-1)*(W-m.l-m.r),y=v=>H-m.b-v/100*(H-m.t-m.b);
+ let g='';[0,25,50,75,100].forEach(t=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="#e5ece9"/><text x="${m.l-4}" y="${y(t)+4}" font-size="10" text-anchor="end" fill="#5d7570">${t}</text>`);
+ g+=`<polyline fill="none" stroke="#2e9e6b" stroke-width="2.5" points="${S.map((p,i)=>x(i)+','+y(p.soc_pct)).join(' ')}"/>`;
+ for(let h=0;h<=24;h+=6)g+=`<text x="${m.l+h/24*(W-m.l-m.r)}" y="${H-8}" font-size="10" fill="#5d7570" text-anchor="middle">${h}h</text>`;
+ g+=`<rect x="${x(72)}" y="${m.t}" width="${x(87)-x(72)}" height="${H-m.t-m.b}" fill="#d6454522"/><text x="${x(72)+2}" y="${m.t+12}" font-size="10" fill="#d64545">ponta</text>`;
+ document.getElementById('c2').innerHTML=g})();
+// Tabela comparativa
+(function(){const E=D.cenarios.EMS,rows=[['Pico na rede (kW)','pico_rede_kw'],['Intervalos > contrato','passos_acima_contrato'],['Renovável (%)','fracao_renovavel_pct'],['Custo da rede (R$)','custo_rede_rs'],['Margem do operador (R$)','margem_rs'],['CO₂ evitado (kg)','co2_evitado_kg']],
+ low=new Set(['pico_rede_kw','passos_acima_contrato','custo_rede_rs']);
+ document.getElementById('tb').innerHTML='<tr><th></th><th>Sem EMS</th><th>EMS</th><th>EMS + bateria</th></tr>'+rows.map(([n,k])=>{const v=[A[k],E[k],C[k]],b=low.has(k)?Math.min(...v):Math.max(...v);
+ return `<tr><td>${n}</td>${v.map(x=>`<td class="${x===b?'best':''}">${f1(x,Number.isInteger(x)?0:1)}</td>`).join('')}</tr>`}).join('')})();
+// Assistente
+const chat=document.getElementById('chat');
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9}
+async function ask(q){add(q,'u');try{const r=await fetch('/api/assistente?q='+encodeURIComponent(q));add((await r.json()).resposta,'a')}catch(e){add('Assistente indisponível: inicie o servidor com "python3 servidor.py" e abra http://localhost:8000.','a')}}
+add('Olá! Sou o assistente do ChargeGrid. Pergunte sobre solar, bateria, custo, CO₂ ou um horário específico.','a');
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('q');if(i.value.trim())ask(i.value.trim());i.value=''};
+document.querySelectorAll('.sug button').forEach(b=>b.onclick=()=>ask(b.textContent));
+</script></body></html>

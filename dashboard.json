@@ -1,0 +1,517 @@
+{
+  "limite_contratado_kw": 40.0,
+  "pico_demanda_kw": 40.0,
+  "energia_total_entregue_kwh": 513.25,
+  "energia_solar_utilizada_kwh": 328.89,
+  "fracao_solar_media": 0.641,
+  "receita_total_rs": 311.82,
+  "veiculos_atendidos": 20,
+  "veiculos_carga_completa": 3,
+  "alertas_sobrecarga": 32,
+  "serie_tempo": [
+    {
+      "hora": 8.25,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 66.67,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 8.5,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 73.05,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 8.75,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 79.12,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 9.0,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 84.85,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 9.25,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 90.22,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 9.5,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 95.2,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 9.75,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 99.78,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 10.0,
+      "veiculos_ativos": 6,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 103.92,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 10.25,
+      "veiculos_ativos": 6,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 107.62,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 10.5,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 110.87,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 10.75,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 113.63,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 11.0,
+      "veiculos_ativos": 3,
+      "potencia_total_kw": 33.0,
+      "geracao_solar_kw": 115.91,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 11.25,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 117.69,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 11.5,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 118.97,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 11.75,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 119.74,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 12.0,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 120.0,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 12.25,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 119.74,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 12.5,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 118.97,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 12.75,
+      "veiculos_ativos": 6,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 117.69,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 13.0,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 115.91,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 13.25,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 113.63,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 13.5,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 110.87,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 13.75,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 107.62,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 14.0,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 103.92,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 14.25,
+      "veiculos_ativos": 3,
+      "potencia_total_kw": 33.0,
+      "geracao_solar_kw": 99.78,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 14.5,
+      "veiculos_ativos": 3,
+      "potencia_total_kw": 33.0,
+      "geracao_solar_kw": 95.2,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 14.75,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 90.22,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 15.0,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 84.85,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 15.25,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 79.12,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 15.5,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 73.05,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 15.75,
+      "veiculos_ativos": 3,
+      "potencia_total_kw": 33.0,
+      "geracao_solar_kw": 66.67,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 16.0,
+      "veiculos_ativos": 3,
+      "potencia_total_kw": 33.0,
+      "geracao_solar_kw": 60.0,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 16.25,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 53.07,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 16.5,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 45.92,
+      "fracao_solar": 1.0,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 16.75,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 38.57,
+      "fracao_solar": 0.96,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 17.0,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 31.06,
+      "fracao_solar": 0.78,
+      "preco_kwh": 0.35
+    },
+    {
+      "hora": 17.25,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 23.41,
+      "fracao_solar": 0.59,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 17.5,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 15.66,
+      "fracao_solar": 0.39,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 17.75,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 7.85,
+      "fracao_solar": 0.36,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 18.0,
+      "veiculos_ativos": 1,
+      "potencia_total_kw": 11.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 18.25,
+      "veiculos_ativos": 1,
+      "potencia_total_kw": 11.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 18.5,
+      "veiculos_ativos": 3,
+      "potencia_total_kw": 33.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 18.75,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 19.0,
+      "veiculos_ativos": 4,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 19.25,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 19.5,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 19.75,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 20.0,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 20.25,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 20.5,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 20.75,
+      "veiculos_ativos": 5,
+      "potencia_total_kw": 40.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 21.0,
+      "veiculos_ativos": 3,
+      "potencia_total_kw": 33.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 21.25,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 21.5,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 21.75,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 22.0,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 1.2
+    },
+    {
+      "hora": 22.25,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 22.5,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 22.75,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 23.0,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 23.25,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 23.5,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 0.75
+    },
+    {
+      "hora": 23.75,
+      "veiculos_ativos": 2,
+      "potencia_total_kw": 22.0,
+      "geracao_solar_kw": 0.0,
+      "fracao_solar": 0.0,
+      "preco_kwh": 0.75
+    }
+  ]
+}
